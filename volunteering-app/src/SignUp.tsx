@@ -1,9 +1,12 @@
 // Custom Components
 import TextFormField from './TextFormField'
+import { useForm, type SubmitHandler } from 'react-hook-form'
 
 
 // This constant should hold the URL where we're sending the sign-up data
 const apiURL = 'http://localhost:5000/api/v1/signup'
+
+
 
 // This function runs when the "Submit" button is pressed
 const handleSubmit = (event : any) => {
@@ -31,8 +34,8 @@ const handleSubmit = (event : any) => {
         }
     
     // Debug messages
-    console.log(email);
-    console.log(password);
+    // console.log(email);
+    // console.log(password);
     
    
     // Creates a function that sends a POST request to our back-end
@@ -77,35 +80,57 @@ function validateField(field : any) {
     }
 }
 
+type FormFields = {
+    firstName: string;
+    lastName: string;
+    email: string;
+    pass: string;
+    confirmPass: string;
+};
+
+const testSubmit: SubmitHandler<FormFields> = (data) => {
+
+    console.log("the data")
+    console.log(data);
+    
+};
+
 // TODO: Allow to user to go from this page directly to the sign-in page (Likely through a link)
 // Sign-Up Panel
 export default function SignUp() {
-
+    const { register, handleSubmit } = useForm<FormFields>();
+    console.log(register("firstName"));
     return (
     <>
         <div className="main-cont">
             <div className="form-cont">
                 {/* We use form here because it allows us a suite of functions that lets us collect the data easily */}
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit(testSubmit)}>
                     <TextFormField 
                         label='First Name' 
                         placeholder='John'
+                        field_reg={register("firstName")}
                     />
-                    <TextFormField 
+                    
+                    <TextFormField                     
                         label='Last Name' 
                         placeholder='Doe' 
+                        field_reg={register("lastName")}
                     />
-                    <TextFormField 
+                    <TextFormField                         
                         label='Email' 
                         placeholder='example@gmail.com' 
+                        field_reg={register("email")}
                     />
                     {/* TODO: Add ability to toggle password visibility */}
-                    <TextFormField 
+                    <TextFormField                         
                         label='Password' 
                         sensitive={true} 
+                        field_reg={register("pass")}
                     />
-                    <TextFormField 
+                    <TextFormField                                            
                         label='Confirm Password' 
+                        field_reg={register("confirmPass")}
                     />
                     <button type="submit">Create Account</button>
                 </form>

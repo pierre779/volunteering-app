@@ -1,4 +1,8 @@
+import type { UseFormRegisterReturn } from "react-hook-form";
+
+
 interface TextFormFieldProps {
+  field_reg: UseFormRegisterReturn<any>;
   label: string; // Label that precedes the input form.
   placeholder: string; // Placeholder text inside of the form.
   
@@ -8,6 +12,8 @@ interface TextFormFieldProps {
                     // the form cannot be submitted if this field is blank.
 }
 
+
+
 TextFormField.defaultProps = {
   label: "Label",
   placeholder: "",
@@ -15,13 +21,13 @@ TextFormField.defaultProps = {
   required: true
 }
 //TODO: Add a toggleVisibility function that allows switching between 'password' & 'text' types dynamically.
-export default function TextFormField({label, placeholder, sensitive, required}: TextFormFieldProps) {
-
+export default function TextFormField({field_reg, label, placeholder, sensitive, required}: TextFormFieldProps) {
   return (
     // We're returning a div here so that each FormField displays on its own line
     <div className="test">
       <label htmlFor={label}>{label + ": "} </label>
-      <input
+      <input 
+        {...field_reg}
         type={sensitive ? 'password' : 'text'}
         id={label}
         placeholder={placeholder}

@@ -99,7 +99,7 @@ const testSubmit: SubmitHandler<FormFields> = (data) => {
 // Sign-Up Panel
 export default function SignUp() {
     const { register, handleSubmit } = useForm<FormFields>();
-    console.log(register("firstName"));
+    // console.log(register("firstName"))
     return (
     <>
         <div className="main-cont">
@@ -109,28 +109,34 @@ export default function SignUp() {
                     <TextFormField 
                         label='First Name' 
                         placeholder='John'
-                        field_reg={register("firstName")}
+                        field_reg={register}
+                        name='firstName'
+                        rules={{required: true}}
                     />
                     
                     <TextFormField                     
                         label='Last Name' 
                         placeholder='Doe' 
-                        field_reg={register("lastName")}
+                        field_reg={register}
+                        name='lastName'
                     />
                     <TextFormField                         
                         label='Email' 
                         placeholder='example@gmail.com' 
-                        field_reg={register("email")}
+                        field_reg={register}
+                        name='email'
                     />
                     {/* TODO: Add ability to toggle password visibility */}
                     <TextFormField                         
                         label='Password' 
                         sensitive={true} 
-                        field_reg={register("pass")}
+                        field_reg={register}
+                        name='pass'
                     />
                     <TextFormField                                            
                         label='Confirm Password' 
-                        field_reg={register("confirmPass")}
+                        field_reg={register}
+                        name='confirmPass'
                     />
                     <button type="submit">Create Account</button>
                 </form>

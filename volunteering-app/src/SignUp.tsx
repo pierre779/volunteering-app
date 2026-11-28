@@ -107,36 +107,30 @@ export default function SignUp() {
                 {/* We use form here because it allows us a suite of functions that lets us collect the data easily */}
                 <form onSubmit={handleSubmit(testSubmit)}>
                     <TextFormField 
+                        {...register("firstName", {required: true})}
                         label='First Name' 
                         placeholder='John'
-                        field_reg={register}
-                        name='firstName'
-                        rules={{required: true}}
                     />
                     
-                    <TextFormField                     
+                    <TextFormField  
+                        {...register("lastName")}                   
                         label='Last Name' 
                         placeholder='Doe' 
-                        field_reg={register}
-                        name='lastName'
                     />
-                    <TextFormField                         
+                    <TextFormField 
+                        {...register("email")}                            
                         label='Email' 
                         placeholder='example@gmail.com' 
-                        field_reg={register}
-                        name='email'
                     />
                     {/* TODO: Add ability to toggle password visibility */}
-                    <TextFormField                         
+                    <TextFormField 
+                        {...register("pass")}                            
                         label='Password' 
                         sensitive={true} 
-                        field_reg={register}
-                        name='pass'
                     />
-                    <TextFormField                                            
+                    <TextFormField  
+                        {...register("confirmPass")}                                              
                         label='Confirm Password' 
-                        field_reg={register}
-                        name='confirmPass'
                     />
                     <button type="submit">Create Account</button>
                 </form>

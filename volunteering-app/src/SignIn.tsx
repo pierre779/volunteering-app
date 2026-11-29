@@ -20,7 +20,7 @@ const testSubmit: SubmitHandler<FormFields> = (data) => {
      // TODO: Encrypt password & put the hash of the encrypted password into the JSON
     // Q: Should we encrypt everything or just the password?
     // The data is turned into a JSON object to be sent over to the back-end
-    const signup_JSON = 
+    const signin_JSON = 
         {
             "email" : data.email,
             "password": data.pass
@@ -32,7 +32,7 @@ const testSubmit: SubmitHandler<FormFields> = (data) => {
         // Send POST request and store response
         const request_result = await fetch(apiURL, {
             method: "POST",
-            body: JSON.stringify(signup_JSON),
+            body: JSON.stringify(signin_JSON),
             headers: {
                 // Tells back-end we're sending JSON data
                 "Content-Type": "application/json" 
@@ -50,10 +50,9 @@ const testSubmit: SubmitHandler<FormFields> = (data) => {
             }
         } else {
             if (request_result.status == 500) {
-                console.log(request_result);
+                const text = await request_result.text();
+                console.log(text);
             }
-
-            console.log(request_result);
         }
         return request_result;
     }

@@ -1,43 +1,38 @@
 // Custom Components
 import TextFormField from './TextFormField'
+import { useForm, type SubmitHandler } from 'react-hook-form'
 
 
 // This constant should hold the URL where we're sending the sign-up data
 const apiURL = 'http://localhost:5000/api/v1/signin'
 
+type FormFields = {
+    email: string;
+    pass: string;
+};
+
 // This function runs when the "Submit" button is pressed
-const handleSubmit = (event : any) => {
-    // Prevents default behavior of a submit button
-    event.preventDefault();
+const testSubmit: SubmitHandler<FormFields> = (data) => {
 
-    // Returns an object that holds all data inputted into our fields
-    const formData = new FormData(event.currentTarget);
+    console.log("the data")
+    console.log(data);
 
-    // Grabs specific data needed from the formData object
-    const email = formData.get('Email');
-    const password = formData.get('Password');
-
-    // TODO: Encrypt password & put the hash of the encrypted password into the JSON
+     // TODO: Encrypt password & put the hash of the encrypted password into the JSON
     // Q: Should we encrypt everything or just the password?
     // The data is turned into a JSON object to be sent over to the back-end
-    const signin_JSON = 
+    const signup_JSON = 
         {
-            "email" : email,
-            "password": password
+            "email" : data.email,
+            "password": data.pass
         }
-    
-    // Debug messages
-    console.log(email);
-    console.log(password);
-    
-   
+
     // Creates a function that sends a POST request to our back-end
-     const fetchData = async ()=> {
+     const sendData = async ()=> {
 
         // Send POST request and store response
         const request_result = await fetch(apiURL, {
             method: "POST",
-            body: JSON.stringify(signin_JSON),
+            body: JSON.stringify(signup_JSON),
             headers: {
                 // Tells back-end we're sending JSON data
                 "Content-Type": "application/json" 
@@ -49,6 +44,7 @@ const handleSubmit = (event : any) => {
             // Grab text from response
             const tst = await request_result.text()
             if (tst == "Good") {
+                console.log("good");
                 // Sends the user to the dashboard
                 // window.location.pathname += 'dashboard'
             }
@@ -64,29 +60,44 @@ const handleSubmit = (event : any) => {
     
     
     // Runs the function
-    fetchData();
-}
+    sendData();
+    
+};
 
-// TODO: Allow to user to go from this page directly to the sign-up page (Likely through a link)
-// Sign-In Panel
+// TODO: Allow to user to go from this page directly to the sign-in page (Likely through a link)
+// Sign-Up Panel
 export default function SignIn() {
-
+    const { register, handleSubmit, formState: {errors} } = useForm<FormFields>();
+    // console.log(register("firstName"))
     return (
     <>
         <div className="main-cont">
             <div className="form-cont">
                 {/* We use form here because it allows us a suite of functions that lets us collect the data easily */}
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit(testSubmit)}>
                     <TextFormField 
+                        {...register("email", {
+                            required: "Email is required.",
+                            pattern: {
+                                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                                message: "Please enter a valid email."
+                             },
+                        })}                            
                         label='Email' 
                         placeholder='example@gmail.com' 
                     />
+                    {errors.email && <p className="error-message">{errors.email.message}</p>}
+
                     {/* TODO: Add ability to toggle password visibility */}
                     <TextFormField 
+                        {...register("pass", {
+                            required: "Password is required."
+                        })}                            
                         label='Password' 
                         sensitive={true} 
                     />
-                    <button type="submit">Log In</button>
+                    {errors.pass && <p className="error-message">{errors.pass.message}</p>}
+                    <button type="submit">Create Account</button>
                 </form>
                 
             </div>
@@ -94,4 +105,7 @@ export default function SignIn() {
     </>
     ) 
 }
+
+
+
 

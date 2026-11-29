@@ -21,3 +21,8 @@
 .form-cont p {
   margin-bottom: 3px;
 }
+
+.error-message {
+  color: black;
+  margin-top: 0;
+}

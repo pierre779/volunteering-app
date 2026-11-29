@@ -1,3 +1,2 @@
-npm install -D vite
-
-npm install --save mysql2
+@echo off
+npm install

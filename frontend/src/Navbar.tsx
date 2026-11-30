@@ -1,0 +1,17 @@
+import { Link } from "react-router-dom"
+
+export default function Navbar() {
+return (<nav>
+            {/* Possibly turn these into components */}
+            <Link to="/home/dashboard">
+                <div className="nav-button">
+                    <p>Dashboard</p>
+                </div>
+            </Link>
+            <Link to="/home/opportunities">
+                <div className="nav-button">
+                    <p>Opportunities</p>
+                </div>
+            </Link>
+        </nav>);
+}

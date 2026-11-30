@@ -51,7 +51,7 @@ export default function SignUp() {
                     const tst = await request_result.text()
                     if (tst == "Good") {
                         console.log("good");
-                        navigate('/opportunities')
+                        navigate('/home/opportunities')
                         // Sends the user to the dashboard
                         // window.location.pathname += 'dashboard'
                     }
@@ -111,7 +111,7 @@ const testSubmit: SubmitHandler<FormFields> = (data) => {
                 deleteCookie("password");
                 setCookie("email", btoa(data.email), 1800);
                 setCookie("password", btoa(data.pass), 1800);
-                navigate('/opportunities')
+                navigate('/home/opportunities')
             }
         } else {
             if (request_result.status == 500) {

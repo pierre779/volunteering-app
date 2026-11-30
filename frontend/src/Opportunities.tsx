@@ -1,3 +1,5 @@
+// TODO: Comment all code
+
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import './stylesheets/opportunities.css'
@@ -91,7 +93,7 @@ export default function Opportunities() {
 
   const email = atob(readSignedInCookie('email'))
   const password = atob(readSignedInCookie('password'))
-  const signedIn = email !== null && password !== null
+  const signedIn = readSignedInCookie('email') !== readSignedInCookie('password') && password !== null
 
   useEffect(() => {
     const controller = new AbortController()

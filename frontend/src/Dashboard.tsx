@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
     const navigate = useNavigate();
@@ -11,11 +11,20 @@ export default function Dashboard() {
         navigate('/login');
     }
     const retrieveAllEvents = () => {
-      
+
     }
 
   return (
     // We're returning a div here so that each FormField displays on its own line
-    <div>Testing</div>
+    <div className="main-container">
+      <div className="navbar">
+        <nav>
+          <Link to="/opportunities"></Link>
+        </nav>
+      </div>
+      <div className="page-display">
+        Testing
+      </div>
+    </div>
   );
 }

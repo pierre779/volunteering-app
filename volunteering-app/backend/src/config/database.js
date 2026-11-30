@@ -1,8 +1,5 @@
 // database connection layer, allowing express.js connection with mysql
 import mysql from "mysql2/promise";
-import dotenv from "dotenv";
-
-dotenv.config();
 
 const db = mysql.createPool({   // With docker, we still require the same connection pool to mySQL
     host: process.env.DB_HOST,          

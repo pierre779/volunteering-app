@@ -6,7 +6,9 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install
+#   The 'ci' means installing dependencies based on the package-lock file, 
+#   which should keep versions consistent between ppl pulling the repo.
+RUN npm ci
 
 # copy react source code
 COPY . . 

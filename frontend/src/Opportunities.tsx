@@ -91,7 +91,8 @@ export default function Opportunities() {
 
   const email = atob(readSignedInCookie('email'))
   const password = atob(readSignedInCookie('password'))
-  const signedIn = email !== null && password !== null
+  const signedIn = readSignedInCookie('email') !== null && readSignedInCookie('password') !== null
+  
 
   useEffect(() => {
     const controller = new AbortController()

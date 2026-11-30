@@ -6,11 +6,12 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './stylesheets/sign-up.css'
 import SignUp from './SignUp.tsx'
 import SignIn from './SignIn.tsx'
+import Dashboard from './Dashboard.tsx'
 
 const router = createBrowserRouter([
 {path:"/", element:<SignUp />},
 {path:"/signin", element:<SignIn />},
-{path:"/dashboard", element: <p>Dashboard Placeholder</p>},
+{path:"/dashboard", element: <Dashboard />},
 {path:"*", element:<h1>ERROR 404: PAGE NOT FOUND</h1>},
 ])
 

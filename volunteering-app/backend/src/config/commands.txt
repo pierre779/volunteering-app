@@ -9,4 +9,3 @@ docker compose restart db   -   Restarts MySQL
 docker compose stop         -   Stop services without removing them entirely
 
 docker compose start        -   Starts previously stopped services
-

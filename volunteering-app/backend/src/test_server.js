@@ -252,6 +252,65 @@ app.post("/api/v1/applications", async (req, res) => {
     }
 });
 
+
+app.get("api/v1/dashboard", async (req, res) => {
+    try{
+        const [rows] = await database.query(
+            `SELECT e.EventID AS id,
+                    e.event_title AS title,
+                    e.event_description AS description,
+                    e.location,
+                    e.start_time AS startTime,
+                    e.end_time AS endTime,
+                    e.max_capacity AS maxCapacity,
+                    e.current_capacity AS currentCapacity,
+                    o.organization_name AS organization,
+                    c.category_name AS category
+                FROM Events e
+                JOIN Organizations o ON o.OrganizationID = e.OrganizationID
+                JOIN Categories c ON c.CategoryID = e.CategoryID
+                WHERE e.end_time >= NOW()
+                ORDER BY e.start_time`
+        );
+        res.json(rows);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Coudn't load dashboard!"})
+    }
+});
+
+
+
+app.get("api/v1/currentOpportunities", async (req, res) => {
+    try{
+        const [rows] = await database.query(
+            `SELECT a.ApplicationID AS applicationId,
+                    a.date_submitted AS dateSubmitted,
+                    a.application_status AS applicationStatus,
+                    e.EventID AS id,
+                    e.event_title AS title,
+                    e.event_description AS description,
+                    e.location,
+                    e.start_time AS startTime,
+                    e.end_time AS endTime,
+                    o.organization_name AS organization,
+                    c.category_name AS category
+                FROM Applications a
+                JOIN Events e ON a.EventID = e.EventID
+                JOIN Organizations o ON e.OrganizationID = o.OrganizationID
+                JOIN Categories c ON e.CategoryID = c.CategoryID
+                WHERE a.UserID = ?
+                ORDER BY a.date_submitted DESC`
+        )
+    } catch (error){
+        console.error(error);
+        res.status(500).json({message: "Couldn't load your currently applied opportunities!"})
+    }
+})
+
+
+
+
 app.listen(5000, () => {
     console.log("Server running on port 5000");
 });

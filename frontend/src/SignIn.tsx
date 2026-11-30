@@ -46,7 +46,7 @@ export default function SignIn() {
                     const tst = await request_result.text()
                     if (tst == "Good") {
                         console.log("good");
-                        navigate('/dashboard')
+                        navigate('/opportunities')
                         // Sends the user to the dashboard
                         // window.location.pathname += 'dashboard'
                     }
@@ -105,7 +105,7 @@ export default function SignIn() {
                         deleteCookie("password");
                         setCookie("email", btoa(data.email), 1800);
                         setCookie("password", btoa(data.pass), 1800);
-                        navigate('/dashboard')
+                        navigate('/opportunities')
                         // Sends the user to the dashboard
                         // window.location.pathname += 'dashboard'
                     }

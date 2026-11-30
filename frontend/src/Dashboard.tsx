@@ -10,6 +10,9 @@ export default function Dashboard() {
     if (isEmptyString(document.cookie)) {
         navigate('/login');
     }
+    const retrieveAllEvents = () => {
+      
+    }
 
   return (
     // We're returning a div here so that each FormField displays on its own line

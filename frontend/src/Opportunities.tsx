@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import './stylesheets/opportunities.css'
 
-const API_BASE = 'http://localhost:5001/api/v1'
+const API_BASE = 'http://localhost:5000/api/v1'
 
 type Opportunity = {
   id: number
@@ -36,19 +36,34 @@ const timeFormatter = new Intl.DateTimeFormat(undefined, {
 })
 
 // Sign-in stores the email and password as base64 cookies (see SignIn.tsx)
-function readSignedInCookie(name: string): string | null {
-  const pair = document.cookie
-    .split('; ')
-    .find((cookie) => cookie.startsWith(`${name}=`))
+function readSignedInCookie(name: string): any {
+  return getCookie(name);
+}
 
-  if (!pair) return null
+function setCookie(name : string, value: any, maxAge: Number) {
+    document.cookie = `${name}=${value}; Max-Age=${maxAge}; path='/`;
+}
 
-  try {
-    const value = atob(pair.substring(name.length + 1))
-    return value === '' ? null : value
-  } catch {
-    return null
-  }
+function deleteCookie(name : string) {
+    setCookie(name, "", -1);
+}
+
+function getCookie(name: string): any {
+    const decodedCookie = decodeURIComponent(document.cookie);
+    const splitCookie = decodedCookie.split("; ");
+    let result = null;
+
+    splitCookie.forEach((pair) => {
+        if (pair.indexOf(name) == 0) {
+            result = pair.substring(name.length + 1);
+        }
+    })
+
+    return result;
+}
+
+function isEmptyString(string: string) {
+    return (string === "");
 }
 
 function formatWhen(start: string, end: string) {
@@ -74,8 +89,8 @@ export default function Opportunities() {
   const [appliedIds, setAppliedIds] = useState<number[]>([])
   const [feedback, setFeedback] = useState<Record<number, Feedback>>({})
 
-  const email = readSignedInCookie('email')
-  const password = readSignedInCookie('password')
+  const email = atob(readSignedInCookie('email'))
+  const password = atob(readSignedInCookie('password'))
   const signedIn = email !== null && password !== null
 
   useEffect(() => {

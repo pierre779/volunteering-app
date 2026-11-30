@@ -1,10 +1,12 @@
 // Custom Components
 import TextFormField from './TextFormField'
 import { useForm, type SubmitHandler } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom';
 
 
 // This constant should hold the URL where we're sending the sign-up data
 const apiURL = 'http://localhost:5000/api/v1/signup'
+const userAuthURL='http://localhost:5000/api/v1/signin'
 
 type FormFields = {
     firstName: string;
@@ -14,7 +16,62 @@ type FormFields = {
     confirmPass: string;
 };
 
-// This function runs when the "Submit" button is pressed
+
+
+
+
+// TODO: Allow to user to go from this page directly to the sign-in page (Likely through a link)
+// Sign-Up Panel
+export default function SignUp() {
+    const { register, handleSubmit, getValues, formState: {errors} } = useForm<FormFields>();
+    const navigate = useNavigate();
+
+    const sessionCheck = () => {
+        if (!isEmptyString(document.cookie)) {
+            console.log("check");
+            const checkData = async ()=> {
+                const checkJSON = {
+                    "email": atob(getCookie("email")),
+                    "password": atob(getCookie("password"))
+                };
+
+                // Send POST request and store response
+                const request_result = await fetch(userAuthURL, {
+                    method: "POST",
+                    body: JSON.stringify(checkJSON),
+                    headers: {
+                        // Tells back-end we're sending JSON data
+                        "Content-Type": "application/json" 
+                    }
+                });
+
+                // If successful response
+                if (request_result.ok) {
+                    // Grab text from response
+                    const tst = await request_result.text()
+                    if (tst == "Good") {
+                        console.log("good");
+                        navigate('/opportunities')
+                        // Sends the user to the dashboard
+                        // window.location.pathname += 'dashboard'
+                    }
+                } else {
+                    if (request_result.status == 500) {
+                        const text = await request_result.text();
+                        console.log(text);
+                    }
+                }
+            return request_result;
+        }
+
+        checkData();
+        }
+
+        
+    }
+    sessionCheck();
+
+    // This function runs when the "Submit" button is pressed
 const testSubmit: SubmitHandler<FormFields> = (data) => {
 
     console.log("the data")
@@ -50,8 +107,11 @@ const testSubmit: SubmitHandler<FormFields> = (data) => {
             const tst = await request_result.text()
             if (tst == "Good") {
                 console.log("good");
-                // Sends the user to the dashboard
-                // window.location.pathname += 'dashboard'
+                deleteCookie("email");
+                deleteCookie("password");
+                setCookie("email", btoa(data.email), 1800);
+                setCookie("password", btoa(data.pass), 1800);
+                navigate('/opportunities')
             }
         } else {
             if (request_result.status == 500) {
@@ -69,11 +129,6 @@ const testSubmit: SubmitHandler<FormFields> = (data) => {
     
 };
 
-// TODO: Allow to user to go from this page directly to the sign-in page (Likely through a link)
-// Sign-Up Panel
-export default function SignUp() {
-    const { register, handleSubmit, getValues, formState: {errors} } = useForm<FormFields>();
-    // console.log(register("firstName"))
     return (
     <>
         <div className="main-cont">
@@ -143,6 +198,32 @@ export default function SignUp() {
         </div>
     </>
     ) 
+}
+
+function setCookie(name : string, value: any, maxAge: Number) {
+    document.cookie = `${name}=${value}; Max-Age=${maxAge}; path='/`;
+}
+
+function deleteCookie(name : string) {
+    setCookie(name, "", -1);
+}
+
+function getCookie(name: string) {
+    const decodedCookie = decodeURIComponent(document.cookie);
+    const splitCookie = decodedCookie.split("; ");
+    let result = "null";
+
+    splitCookie.forEach((pair) => {
+        if (pair.indexOf(name) == 0) {
+            result = pair.substring(name.length + 1);
+        }
+    })
+
+    return result;
+}
+
+function isEmptyString(string: string) {
+    return (string === "");
 }
 
 

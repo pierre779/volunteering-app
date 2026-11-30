@@ -13,9 +13,10 @@ const router = createBrowserRouter([
 {path:"/", element:<SignUp />},
 {path:"/signin", element:<SignIn />},
 {path:"/dashboard", element: <Dashboard />},
+{path:"/opportunities", element: <Opportunities />},
 {path:"*", element:<h1>ERROR 404: PAGE NOT FOUND</h1>},
 ])
-{path:"/opportunities", element: <Opportunities />},
+
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

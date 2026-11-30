@@ -1,8 +1,35 @@
 # config file telling docker exactly how to run the mysql environment
 
 services:
+  frontend: # Container service for frontend
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  backend:  # Container for backend/express
+    build: ./backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:  # Services communicate with other services through service naming
+      DB_HOST: db # Having these values here also means they do not need to be included in a .env 
+      DB_PORT: 3306 # where react connects to mysql
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+    depends_on:
+      db:
+        condition: service_healthy
+
   db: # new service defined as "db"
-    image: mysql:8.4  # Using this mysql image version
+    image: mysql:8.4  # Using this mysql image version - installs on first start
     restart: unless-stopped
 
     environment:  # .env vars configuring

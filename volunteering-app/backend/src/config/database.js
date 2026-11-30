@@ -1,3 +1,4 @@
+// database connection layer, allowing express.js connection with mysql
 import mysql from "mysql2/promise";
 import dotenv from "dotenv";
 

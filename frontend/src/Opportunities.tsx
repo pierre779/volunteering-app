@@ -1,7 +1,7 @@
 // TODO: Comment all code
 
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link} from 'react-router-dom'
 import './stylesheets/opportunities.css'
 
 export const API_BASE = 'http://localhost:5000/api/v1'

@@ -10,6 +10,37 @@ app.use(cors({
     origin: ['http://localhost:5173'],
 }))
 
+// Returns row of a user associated with a given email (if such user exists)
+async  function getUserFromEmail(email) {
+    try {
+
+        // Attempt Retrieving all Users
+        const [results] = await database.query( 
+            "SELECT * FROM users WHERE email = ?"
+        , [email]);
+        
+        return results;
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+// Returns row of an event associated with a given ID (if such event exists)
+async function getEventFromID(ID) {
+    try {
+        const [results] = await database.query(
+            "SELECT * FROM events WHERE EventID = ?"
+        , [ID])
+
+        return results;
+    } catch (error) {
+        console.error(error);
+    }
+
+    
+}
+
 
 app.get("/api/test-db", async (req, res) => {
     try {
@@ -247,6 +278,18 @@ app.post("/api/v1/applications", async (req, res) => {
         res.status(500).json({ message: "Could not submit your application. Please try again." });
     } finally {
         connection.release();
+    }
+});
+
+            }
+        );
+
+        // Send the JSON object back to the front-end
+        res.setHeader("Content-Type", 'application/json');
+        res.json(await Promise.all(applicationOBJs));
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: error.toString() });
     }
 });
 

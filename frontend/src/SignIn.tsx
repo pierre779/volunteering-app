@@ -14,23 +14,30 @@ type FormFields = {
 
 
 // TODO: Allow to user to go from this page directly to the sign-in page (Likely through a link)
-// Sign-Up Panel
+// Sign-In Panel
 export default function SignIn() {
-    const { register, handleSubmit, formState: {errors} } = useForm<FormFields>();
-    const navigate = useNavigate();
-    deleteCookie("firstName");
+    // Initializing utility functions
+    const { register, handleSubmit, formState: {errors} } = useForm<FormFields>(); // Useful form functions
+    const navigate = useNavigate(); // Used to take user to different pages
+    // DEBUG:
     console.log(document.cookie);
 
+    // Checks to see if user already has valid session data
     const sessionCheck = () => {
+        // If session data is present:
         if (!isEmptyString(document.cookie)) {
+            // DEBUG:
             console.log("check");
+
+            // Function sends session data to back-end for validation
             const checkData = async ()=> {
+                // Compile session data into JSON file
                 const checkJSON = {
                     "email": atob(getCookie("email")),
                     "password": atob(getCookie("password"))
                 };
 
-                // Send POST request and store response
+                // Send data to back-end and store response
                 const request_result = await fetch(apiURL, {
                     method: "POST",
                     body: JSON.stringify(checkJSON),
@@ -44,13 +51,18 @@ export default function SignIn() {
                 if (request_result.ok) {
                     // Grab text from response
                     const tst = await request_result.text()
+                    
+                    // If the validation was successful
                     if (tst == "Good") {
+                        // DEBUG:
                         console.log("good");
+
+                        // Send user to dashboard
                         navigate('/home/opportunities')
-                        // Sends the user to the dashboard
-                        // window.location.pathname += 'dashboard'
                     }
                 } else {
+                    // Log the error in console
+                    // If we have time we should probably handle this more elegantly for better UX
                     if (request_result.status == 500) {
                         const text = await request_result.text();
                         console.log(text);
@@ -69,7 +81,7 @@ export default function SignIn() {
 
     // This function runs when the "Submit" button is pressed
     const testSubmit: SubmitHandler<FormFields> = (data) => {
-
+            // DEBUG
             console.log("the data")
             console.log(data);
 
@@ -82,10 +94,10 @@ export default function SignIn() {
                     "password": data.pass
                 }
 
-            // Creates a function that sends a POST request to our back-end
+            // This function handles sending data to the back-end for validation & what happens depending on the response
             const sendData = async ()=> {
 
-                // Send POST request and store response
+                // Sends sign-in data to the back-end and stores response
                 const request_result = await fetch(apiURL, {
                     method: "POST",
                     body: JSON.stringify(signin_JSON),
@@ -99,17 +111,26 @@ export default function SignIn() {
                 if (request_result.ok) {
                     // Grab text from response
                     const tst = await request_result.text()
+
+                    // If the validation was successful
                     if (tst == "Good") {
+                        // DEBUG:
                         console.log("good");
+
+                        // Remove previous session data (if any)
                         deleteCookie("email");
                         deleteCookie("password");
-                        setCookie("email", btoa(data.email), 1800);
+
+                        // Set session data to validated sign-in data
+                        setCookie("email", btoa(data.email), 1800); // The btoa function encrypts the data into base64, this is to prevent "cookie injection"
                         setCookie("password", btoa(data.pass), 1800);
+
+                        // Redirect user to the opportunities dashboard
                         navigate('/home/opportunities')
-                        // Sends the user to the dashboard
-                        // window.location.pathname += 'dashboard'
                     }
                 } else {
+                    // Log the error in console
+                    // If we have time we should probably handle this more elegantly for better UX
                     if (request_result.status == 500) {
                         const text = await request_result.text();
                         console.log(text);
@@ -123,7 +144,7 @@ export default function SignIn() {
             sendData();
         
         };
-    // console.log(register("firstName"))
+        
     return (
     <>
         <div className="main-cont">

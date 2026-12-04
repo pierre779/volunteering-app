@@ -144,7 +144,7 @@ export default function SignIn() {
             sendData();
         
         };
-        
+
     return (
     <>
         <div className="main-cont">
@@ -182,14 +182,17 @@ export default function SignIn() {
     ) 
 }
 
+// Sets cookie data
 export function setCookie(name : string, value: any, maxAge: Number) {
     document.cookie = `${name}=${value}; Max-Age=${maxAge}; path='/`;
 }
 
+// Deletes cookie data
 export function deleteCookie(name : string) {
     setCookie(name, "", -1);
 }
 
+// Fetches cookie data
 export function getCookie(name: string) {
     const decodedCookie = decodeURIComponent(document.cookie);
     const splitCookie = decodedCookie.split("; ");
@@ -203,7 +206,7 @@ export function getCookie(name: string) {
 
     return result;
 }
-
+// Returns true if string is empty
 export function isEmptyString(string: string) {
     return (string === "");
 }

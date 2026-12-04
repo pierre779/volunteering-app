@@ -182,15 +182,15 @@ export default function SignIn() {
     ) 
 }
 
-function setCookie(name : string, value: any, maxAge: Number) {
+export function setCookie(name : string, value: any, maxAge: Number) {
     document.cookie = `${name}=${value}; Max-Age=${maxAge}; path='/`;
 }
 
-function deleteCookie(name : string) {
+export function deleteCookie(name : string) {
     setCookie(name, "", -1);
 }
 
-function getCookie(name: string) {
+export function getCookie(name: string) {
     const decodedCookie = decodeURIComponent(document.cookie);
     const splitCookie = decodedCookie.split("; ");
     let result = "null";
@@ -204,7 +204,7 @@ function getCookie(name: string) {
     return result;
 }
 
-function isEmptyString(string: string) {
+export function isEmptyString(string: string) {
     return (string === "");
 }
 

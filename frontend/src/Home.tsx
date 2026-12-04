@@ -40,9 +40,22 @@ const retrieveAllApplications = async () => {
     }
 
     
-    function isEmptyString(string: string) {
-        return (string === "");
+    const email = atob(readSignedInCookie('email'))
+    const password = atob(readSignedInCookie('password'))
+    const signedIn = readSignedInCookie('email') !== null && readSignedInCookie('password') !== null // I'm not sure if this properly checks for empty session data 
+
+    console.log(email);
+
+    // Initialize the list of applications
+    export let app_list = [];
+  
+    
+    if (signedIn) {
+      app_list = await retrieveAllApplications();
+    } else {
+      // Return screen asking user to sign in
     }
+    
 
     const retrieveAllEvents = () => {
 

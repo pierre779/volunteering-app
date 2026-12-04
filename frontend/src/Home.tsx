@@ -1,10 +1,44 @@
-import { useNavigate, Link, Route, Routes, Outlet} from "react-router-dom";
-import Opportunities from "./Opportunities";
-import Dashboard from "./Dashboard";
+import { useNavigate, Outlet, Navigate} from "react-router-dom";
+import {API_BASE, readSignedInCookie} from "./Opportunities";
+import { getCookie } from "./SignIn";
+import {type Application} from "./Dashboard";
 import Navbar from "./Navbar";
 
-export default function Home() {
-    const navigate = useNavigate();
+
+// Fetches data of every opportunity the user has applied for
+const retrieveAllApplications = async () => {
+
+      // Stores current user email & the endpoint for the operation
+      const email = atob(getCookie("email"));
+      const apiURL = `${API_BASE}/retrieveApps`;
+
+      // Send the user's email to the endpoint & stores the list of all of their applications into request_result
+      const request_result = await fetch(apiURL, {
+          method: "POST",
+          body: JSON.stringify({"email":email}),
+          headers: {
+              // Tells back-end we're sending json data
+              "Content-Type": "application/json" 
+          }
+      });
+
+      // If successful response
+      if (request_result.ok) {
+
+          // Return the list of user's application
+          const app_list = (await request_result.json()) satisfies Application[]
+          return app_list;
+      } else {
+           // Log the error in console
+           // If we have time we should probably handle this more elegantly for better UX
+          if (request_result.status == 500) {
+              const text = await request_result.text();
+              console.log(text);
+          }
+      }
+      return request_result;
+    }
+
     
     function isEmptyString(string: string) {
         return (string === "");
@@ -13,6 +47,9 @@ export default function Home() {
     const retrieveAllEvents = () => {
 
     }
+    
+
+    
 
   return (
     // We're returning a div here so that each FormField displays on its own line

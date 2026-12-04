@@ -57,8 +57,12 @@ const retrieveAllApplications = async () => {
     }
     
 
-    const retrieveAllEvents = () => {
+  
 
+export default function Home() {
+    // Don't make it auto-redirect just make it show something else
+    if (!signedIn) {
+      return <Navigate to={"/signin"}></Navigate>
     }
     
 

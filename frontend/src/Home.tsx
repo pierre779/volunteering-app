@@ -39,27 +39,30 @@ const retrieveAllApplications = async () => {
       return request_result;
     }
 
-    
-    const email = atob(readSignedInCookie('email'))
-    const password = atob(readSignedInCookie('password'))
-    const signedIn = readSignedInCookie('email') !== null && readSignedInCookie('password') !== null // I'm not sure if this properly checks for empty session data 
-
-    console.log(email);
 
     // Initialize the list of applications
     export let app_list = [];
   
-    
-    if (signedIn) {
-      app_list = await retrieveAllApplications();
-    } else {
-      // Return screen asking user to sign in
-    }
-    
-
-  
-
 export default function Home() {
+
+     const email = atob(readSignedInCookie('email'))
+        const password = atob(readSignedInCookie('password'))
+        const signedIn = readSignedInCookie('email') !== null && readSignedInCookie('password') !== null // I'm not sure if this properly checks for empty session data
+    
+        console.log(email);
+    
+        // Initialize the list of applications
+        
+      
+        const signInCheck = async () => {
+          if (signedIn) {
+            app_list = await retrieveAllApplications();
+          } else {
+            // Return screen asking user to sign in
+          }
+        }
+        
+        signInCheck();
     // Don't make it auto-redirect just make it show something else
     if (!signedIn) {
       return <Navigate to={"/signin"}></Navigate>

@@ -281,6 +281,37 @@ app.post("/api/v1/applications", async (req, res) => {
     }
 });
 
+// Retrieves all applications associated with a given user email 
+app.post("/api/v1/retrieveApps", async (req, res) => {
+    try {
+        // DEBUG:
+        console.log(req.body)
+
+        // Uses the given user's email to fetch other info about the user
+        const userOBJ = await getUserFromEmail(req.body.email);
+
+        // DEBUG:
+        console.log(userOBJ);
+
+    
+        const userID = userOBJ[0].UserID;
+        
+        // Retrieves all applications in applications table associated with the user's ID
+        const [results] = await database.query(
+            "SELECT * FROM applications WHERE UserID = ?"
+        , [userID]);
+        
+        // Maps the application data into an easy to work with object for the front-end
+        const applicationOBJs =  results.map(async (application) => {
+                const returnOBJ = {
+                    applicationID: application.ApplicationID,
+                    userID: userID,
+                    eventOBJ: (await getEventFromID(application.EventID))[0],
+                    application_status: application.application_status,
+                    date_submitted: application.date_submitted
+                };
+
+                return returnOBJ
             }
         );
 

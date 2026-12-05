@@ -10,8 +10,15 @@ app.use(cors({
     origin: ['http://localhost:5173'],
 }))
 
+function isEmptyArray(array) {
+    if (Array.isArray(array) && array.length === 0) {
+        return true
+    }
+    return false
+}
+
 // Returns row of a user associated with a given email (if such user exists)
-async  function getUserFromEmail(email) {
+async function getUserFromEmail(email) {
     try {
 
         // Attempt Retrieving all Users
@@ -34,6 +41,21 @@ async function getEventFromID(ID) {
         , [ID])
 
         return results;
+    } catch (error) {
+        console.error(error);
+    }
+
+    
+}
+
+async function isUserInOrg(ID) {
+    try {
+        const [results] = await database.query(
+            "SELECT * FROM organizationmembers WHERE UserID = ?"
+        , [ID])
+
+        
+        return !(isEmptyArray(results));
     } catch (error) {
         console.error(error);
     }

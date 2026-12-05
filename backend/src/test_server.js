@@ -138,8 +138,8 @@ app.post("/api/v1/signup", async (req, res) => {
 // Back-end will respond to a POST request at this address
 app.post("/api/v1/signin", async (req, res) => {
 
-    // Tells front-end we're returning plain-text
-    res.setHeader("Content-Type", 'text/plain');
+    // Tells front-end we're returning JSON
+    res.setHeader("Content-Type", 'application/json');
 
     try {
         // Grabs the account info
@@ -160,26 +160,33 @@ app.post("/api/v1/signin", async (req, res) => {
         
         console.log(account_info.password);
 
+        const returnJSON = {
+                    message: "error",
+                    type: null
+                }
+
         res.status(500);
         switch (true) {
             // If email isn't found in database
             case isEmpty(results):
-                res.write("Account doesn't exist.");
+                returnJSON.message = "Account doesn't exist.";
                 break;
             // If password doesn't match email
             case account_info.password != results[0].user_password:
-                res.write("Incorrect password.")
+                returnJSON.message = "Incorrect password.";
                 break;
             // If no issues with information
             default:
                 res.status(200);
-                res.write("Good")
+                returnJSON.message = "Good";
+                const userInOrg = await isUserInOrg(results[0].userID) ;
+                returnJSON.type = userInOrg ? "org" : "volun";
                 break;
         }
         
         
-        // Telling front-end that the account creation was successful
-        
+        // Updating the front-end on whether or not log-in was successful
+        res.json(returnJSON);
         res.end();
         
     }

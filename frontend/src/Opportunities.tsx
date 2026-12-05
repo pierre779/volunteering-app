@@ -64,9 +64,6 @@ function getCookie(name: string): any {
     return result;
 }
 
-function isEmptyString(string: string) {
-    return (string === "");
-}
 
 function formatWhen(start: string, end: string) {
   return `${dateFormatter.format(new Date(start))} to ${timeFormatter.format(new Date(end))}`

@@ -39,10 +39,9 @@ export const getMyApplications = async (req, res) => {
     }
 };
 
-
-app.post("/api/v1/applications", async (req, res) => {
+// Retrieve applications belonging to the currently signed-in user
+export const submitApplication = async (req, res) => {
     const userId = req.user.userId;
-
     const { email, password, eventId } = req.body ?? {};
     const opportunityId = Number(eventId);
 
@@ -121,4 +120,4 @@ app.post("/api/v1/applications", async (req, res) => {
     } finally {
         connection.release();
     }
-});
+};

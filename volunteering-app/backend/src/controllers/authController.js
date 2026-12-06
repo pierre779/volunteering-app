@@ -25,12 +25,10 @@ export const signup = async (req, res) => {
     }
 };
 
-// Back-end will respond to a POST request at this address
-app.post("/api/v1/signin", async (req, res) => {
-
+export const signin = async (req, res) => {
     // Tells front-end we're returning plain-text
     res.setHeader("Content-Type", 'text/plain');
-
+    
     try {
         // Grabs the account info
         const account_info = req.body;
@@ -47,7 +45,6 @@ app.post("/api/v1/signin", async (req, res) => {
         }
 
         console.log(results);
-        
         console.log(account_info.password);
 
         res.status(500);
@@ -83,4 +80,4 @@ app.post("/api/v1/signin", async (req, res) => {
         res.status(500);
         res.end();
     }
-})
+};

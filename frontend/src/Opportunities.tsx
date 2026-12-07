@@ -1,10 +1,13 @@
+// TODO: Comment all code
+
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import {Link} from 'react-router-dom'
 import './stylesheets/opportunities.css'
 
-const API_BASE = 'http://localhost:5000/api/v1'
 
-type Opportunity = {
+export const API_BASE = 'http://localhost:5000/api/v1'
+
+export type Opportunity = {
   id: number
   title: string
   description: string | null
@@ -36,7 +39,7 @@ const timeFormatter = new Intl.DateTimeFormat(undefined, {
 })
 
 // Sign-in stores the email and password as base64 cookies (see SignIn.tsx)
-function readSignedInCookie(name: string): any {
+export function readSignedInCookie(name: string): any {
   return getCookie(name);
 }
 
@@ -62,9 +65,6 @@ function getCookie(name: string): any {
     return result;
 }
 
-function isEmptyString(string: string) {
-    return (string === "");
-}
 
 function formatWhen(start: string, end: string) {
   return `${dateFormatter.format(new Date(start))} to ${timeFormatter.format(new Date(end))}`

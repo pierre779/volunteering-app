@@ -23,7 +23,7 @@ async function getUserFromEmail(email) {
 
        
         const [results] = await database.query( 
-            "SELECT * FROM users WHERE email = ?"
+            "SELECT * FROM Users WHERE email = ?"
         , [email]);
         
         return results;
@@ -37,7 +37,7 @@ async function getUserFromEmail(email) {
 async function getEventFromID(ID) {
     try {
         const [results] = await database.query(
-            "SELECT * FROM events WHERE EventID = ?"
+            "SELECT * FROM Events WHERE EventID = ?"
         , [ID])
 
         return results;
@@ -103,7 +103,7 @@ app.get("/api/v1/events", async (req, res) => {
 
     try {
         const [ results ] = await database.query(
-            "SELECT * FROM events"
+            "SELECT * FROM Events"
         )
 
         console.log(results);
@@ -161,7 +161,7 @@ app.post("/api/v1/signin", async (req, res) => {
 
         // Tries to find row with matching data
         const [results] = await database.query( 
-            "SELECT * FROM users WHERE email = ?"
+            "SELECT * FROM Users WHERE email = ?"
             // Replaces the question marks with account email
         , [account_info.email]);
         
@@ -356,7 +356,7 @@ app.post("/api/v1/retrieveApps", async (req, res) => {
         
         // Retrieves all applications in applications table associated with the user's ID
         const [results] = await database.query(
-            "SELECT * FROM applications WHERE UserID = ?"
+            "SELECT * FROM Applications WHERE UserID = ?"
         , [userID]);
         
         // Maps the application data into an easy to work with object for the front-end

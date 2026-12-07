@@ -1,45 +1,24 @@
 # Volunteering App
 
+# Instructions
 
-## Instructions
+## Pre-Setup
 
-Install Node.js on your computer **(IMPORTANT, THIS WILL NOT WORK WITHOUT NODE.JS)**.
+1. Install Node.js on your computer 
     - You can look up a tutorial for this.
+    - 
+**(IMPORTANT, NONE OF THIS WORKS WITHOUT DOCKER)**.
+2. Install Docker Desktop on your computer
 
-### Front-end
-
-1. Open the "frontend" folder
-
-2. Run "**setup.bat**", it'll launch a windows terminal with spinning bar indicating that all dependencies are being installed.
+## Setup
+3.  Run "**setup.bat**", it'll launch a windows terminal with spinning bar indicating that all dependencies are being installed.
     - **The terminal will close on its own when installation is done**.
+4. Once the installation is finished, the whole stack should begin running automatically.
 
-### Back-end
-**Must have MySQL Workbench installed**
-1. Open the "backend" folder
-
-2. Run "**setup.bat**", it'll launch a windows terminal with spinning bar indicating that all dependencies are being installed.
-    - **The terminal will close on its own when installation is done**.
-3. Open ".env"
-4. Replace "your_password" in the "DB_PASSWORD" field with your MySQL database password (should've had to make one when setting up MySQL)
-5. Go into "src/database/migration" and inside your database in MySQL Workbench run:
-   1.  VolunteeringInit.sql (**FIRST. THE ORDER MATTERS**)
-   2.  VolunteeringSchema.sql (Second)
-
-## To Run:
-
-### Front-end
-In the "frontend" folder:
-- Run "**run_dev_server.bat**" to run the local dev server.
-  
-    - This will launch a terminal that will display a local URL.
-    - Pasting this URL into the browser will show you the front-end.
-    - Closing the terminal will close the dev server.
-
-### Back-end
-In the "backend" folder:
-- Run "***run_dev_backend.bat**" to run the back-end with built-in devtools
-**OR**
-- Run "**run_prod_backend.bat**" to run back-end without
+## Launching & Restarting
+- The process of launching & restarting elements of the stack is completely handled via Docker/Docker Desktop.
+- Upon opening up the software you should see a container by the name of "volunteer-app", this is where all elements of the stack live.
+- For more detail, a Docker Desktop tutorial would be better suited but every part of the stack is respectively named.
 
 ## Process Of Committing Changes
 

@@ -1,0 +1,453 @@
+/*
+  Calendar page. Same colors, fonts and shapes as opportunities.css.
+  Every class starts with "cal-" so it can't clash with other pages.
+*/
+
+.cal-page {
+  box-sizing: border-box;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  min-height: 100vh;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2937;
+  background: #f8fafc;
+}
+
+.cal-page *,
+.cal-page *::before,
+.cal-page *::after {
+  box-sizing: border-box;
+}
+
+.cal-page h1,
+.cal-page h2,
+.cal-page h3 {
+  margin: 0;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.cal-page h1 {
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+
+.cal-page h2 {
+  font-size: 20px;
+}
+
+.cal-page h3 {
+  font-size: 17px;
+}
+
+/* --- Page header (same as the opportunities header) --- */
+
+.cal-header {
+  margin-bottom: 24px;
+}
+
+.cal-eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f46e5;
+}
+
+.cal-intro {
+  margin: 10px 0 0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* --- Loading / error / empty boxes --- */
+
+.cal-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  text-align: center;
+  color: #475569;
+}
+
+.cal-state p {
+  margin: 0;
+}
+
+.cal-state--error {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+/* --- Two-column layout: month on the left, selected day on the right --- */
+
+.cal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Month and day panel share the opportunity-card look */
+.cal-month,
+.cal-day-panel {
+  padding: 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.cal-month__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.cal-month__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- The grid --- */
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-weekday {
+  padding: 4px 0 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+/* Each day is a button so it can be clicked and reached with the keyboard */
+.cal-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  min-height: 88px;
+  padding: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cal-day:hover {
+  border-color: #c7d2fe;
+  background: #f8faff;
+}
+
+.cal-day:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+.cal-day__number {
+  align-self: flex-start;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+}
+
+/* Days from the previous/next month are faded */
+.cal-day--outside {
+  background: #f8fafc;
+  color: #94a3b8;
+}
+
+/* Today: the date number gets a filled indigo circle */
+.cal-day--today .cal-day__number {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+/* The selected day gets an indigo border and tint */
+.cal-day--selected,
+.cal-day--selected:hover {
+  border-color: #4f46e5;
+  background: #eef2ff;
+  box-shadow: inset 0 0 0 1px #4f46e5;
+}
+
+/* Event titles inside a day cell */
+.cal-chip {
+  display: block;
+  overflow: hidden;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cal-day--selected .cal-chip {
+  background: #e0e7ff;
+}
+
+.cal-more {
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* The dot only appears on small screens, where titles don't fit */
+.cal-dot {
+  display: none;
+}
+
+/* --- Selected-day panel --- */
+
+.cal-day-panel {
+  position: sticky;
+  top: 20px;
+}
+
+.cal-day-panel__label {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f46e5;
+}
+
+.cal-empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e1;
+  color: #475569;
+}
+
+.cal-empty p {
+  margin: 0;
+}
+
+.cal-event-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+/* Each event is a small card with an indigo stripe on the left */
+.cal-event {
+  display: grid;
+  gap: 8px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #4f46e5;
+  background: #ffffff;
+}
+
+.cal-event__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cal-event__time {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.cal-event__meta {
+  margin: 0;
+}
+
+.cal-event__meta div {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.cal-event__meta dt {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.cal-event__meta dd {
+  margin: 0;
+  color: #1e293b;
+}
+
+.cal-event__description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+/* Application status pill: indigo by default, green when approved, red when rejected */
+.cal-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.cal-status--approved {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.cal-status--rejected {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+/* --- Buttons (same as .opp-button) --- */
+
+.cal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #4f46e5;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cal-button:hover {
+  background: #4338ca;
+}
+
+.cal-button:focus-visible,
+.cal-icon-button:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+.cal-button--secondary {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.cal-button--secondary:hover {
+  background: #f1f5f9;
+}
+
+.cal-icon-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cal-icon-button:hover {
+  background: #f1f5f9;
+}
+
+/* --- Smaller screens --- */
+
+/* Tablets: the day panel moves under the month */
+@media (max-width: 860px) {
+  .cal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cal-day-panel {
+    position: static;
+  }
+}
+
+/* Phones: cells shrink, titles hide, and a dot marks days with events */
+@media (max-width: 600px) {
+  .cal-page {
+    padding: 28px 16px 48px;
+  }
+
+  .cal-page h1 {
+    font-size: 26px;
+  }
+
+  .cal-month {
+    padding: 14px;
+  }
+
+  .cal-grid {
+    gap: 2px;
+  }
+
+  .cal-day {
+    align-items: center;
+    min-height: 48px;
+    padding: 4px 0;
+  }
+
+  .cal-day__number {
+    align-self: center;
+  }
+
+  .cal-chip,
+  .cal-more {
+    display: none;
+  }
+
+  .cal-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4f46e5;
+  }
+}

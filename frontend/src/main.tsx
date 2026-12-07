@@ -10,6 +10,7 @@ import Dashboard from './Dashboard.tsx'
 import Opportunities from './Opportunities.tsx'
 import OrganizationDashboard from './OrganizationDashboard.tsx'
 import Home from './Home.tsx'
+import Calendar from './Calendar.tsx'
 
 const routes = createRoutesFromElements(
   <>
@@ -19,6 +20,7 @@ const routes = createRoutesFromElements(
       <Route path='/home/dashboard' element={<Dashboard />} />
       <Route path='/home/opportunities' element={<Opportunities />} />
       <Route path='/home/org-dashboard' element= {<OrganizationDashboard />} />
+      <Route path='/home/calendar' element={<Calendar />} />
     </Route>
     {/* <Route path='/dashboard' element={<Dashboard />} />
     <Route path='/opportunities' element={<Opportunities />} /> */}

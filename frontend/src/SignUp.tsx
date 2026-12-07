@@ -1,7 +1,8 @@
 // Custom Components
 import TextFormField from './TextFormField'
 import { useForm, type SubmitHandler } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import './stylesheets/auth.css'
 
 
 // This constant should hold the URL where we're sending the sign-up data
@@ -20,7 +21,6 @@ type FormFields = {
 
 
 
-// TODO: Allow to user to go from this page directly to the sign-in page (Likely through a link)
 // Sign-Up Panel
 export default function SignUp() {
     const { register, handleSubmit, getValues, formState: {errors} } = useForm<FormFields>();
@@ -130,75 +130,112 @@ const testSubmit: SubmitHandler<FormFields> = (data) => {
 };
 
     return (
-    <>
-        <div className="main-cont">
-            <div className="form-cont">
-                {/* We use form here because it allows us a suite of functions that lets us collect the data easily */}
-                <form onSubmit={handleSubmit(testSubmit)}>
-                    <TextFormField 
-                        {...register("firstName", {
-                            required: "First Name is required."
-                        })}
-                        label='First Name' 
-                        placeholder='John'
-                    />
-                    {errors.firstName && <p className="error-message">{errors.firstName.message}</p>} 
-                    
-                    <TextFormField  
-                        {...register("lastName", {
-                            required: "Last Name is required."
-                        })}                   
-                        label='Last Name' 
-                        placeholder='Doe' 
-                    />
-                    {errors.lastName && <p className="error-message">{errors.lastName.message}</p>}
+    <main className="auth-page">
+        <div className="auth-card">
+            <header className="auth-header">
+                <p className="auth-eyebrow">Volunteer</p>
+                <h1>Create your account</h1>
+                <p className="auth-intro">
+                    Sign up to apply for volunteering opportunities and keep track of the
+                    events you've signed up for.
+                </p>
+            </header>
 
-                    <TextFormField 
+            {/* We use form here because it allows us a suite of functions that lets us collect the data easily */}
+            {/* noValidate turns off the browser's own popups so react-hook-form's messages show instead */}
+            <form className="auth-form" onSubmit={handleSubmit(testSubmit)} noValidate>
+
+                {/* First and last name sit side by side (they stack on small screens) */}
+                <div className="auth-form__row">
+                    <div>
+                        <TextFormField
+                            {...register("firstName", {
+                                required: "First name is required."
+                            })}
+                            label='First name'
+                            placeholder='John'
+                            autoComplete='given-name'
+                            invalid={errors.firstName !== undefined}
+                        />
+                        {errors.firstName && <p className="error-message">{errors.firstName.message}</p>}
+                    </div>
+
+                    <div>
+                        <TextFormField
+                            {...register("lastName", {
+                                required: "Last name is required."
+                            })}
+                            label='Last name'
+                            placeholder='Doe'
+                            autoComplete='family-name'
+                            invalid={errors.lastName !== undefined}
+                        />
+                        {errors.lastName && <p className="error-message">{errors.lastName.message}</p>}
+                    </div>
+                </div>
+
+                <div>
+                    <TextFormField
                         {...register("email", {
                             required: "Email is required.",
                             pattern: {
                                 value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                                 message: "Please enter a valid email."
-                             },
-                        })}                            
-                        label='Email' 
-                        placeholder='example@gmail.com' 
+                            },
+                        })}
+                        label='Email'
+                        placeholder='example@gmail.com'
+                        autoComplete='email'
+                        invalid={errors.email !== undefined}
                     />
                     {errors.email && <p className="error-message">{errors.email.message}</p>}
+                </div>
 
-                    {/* TODO: Add ability to toggle password visibility */}
-                    <TextFormField 
+                {/* TODO: Add ability to toggle password visibility */}
+                <div>
+                    <TextFormField
                         {...register("pass", {
                             required: "Password is required."
-                        })}                            
-                        label='Password' 
-                        sensitive={true} 
+                        })}
+                        label='Password'
+                        sensitive={true}
+                        autoComplete='new-password'
+                        invalid={errors.pass !== undefined}
                     />
                     {errors.pass && <p className="error-message">{errors.pass.message}</p>}
+                </div>
 
-                    <TextFormField  
+                <div>
+                    <TextFormField
                         {...register("confirmPass", {
-                            required: true,
+                            // A message here, so an empty field shows text instead of a blank error line
+                            required: "Please confirm your password.",
                             validate: (value) => {
-                                console.log(getValues("pass"))
                                 if (value != getValues("pass")) {
-                                    return "Password fields don't match"
+                                    return "Password fields don't match."
                                 }
                                 return true
                             }
-                        })}                                              
-                        label='Confirm Password' 
+                        })}
+                        label='Confirm password'
+                        sensitive={true}
+                        autoComplete='new-password'
+                        invalid={errors.confirmPass !== undefined}
                     />
                     {errors.confirmPass && <p className="error-message">{errors.confirmPass.message}</p>}
+                </div>
 
-                    <button type="submit">Create Account</button>
-                </form>
-                
-            </div>
+                <button className="auth-button" type="submit">Create account</button>
+            </form>
+
+            <p className="auth-footer">
+                Already have an account? <Link to="/signin">Sign in</Link>
+            </p>
         </div>
-    </>
-    ) 
+    </main>
+    )
 }
+
 
 function setCookie(name : string, value: any, maxAge: Number) {
     document.cookie = `${name}=${value}; Max-Age=${maxAge}; path='/`;
@@ -225,7 +262,3 @@ function getCookie(name: string) {
 function isEmptyString(string: string) {
     return (string === "");
 }
-
-
-
-

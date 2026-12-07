@@ -50,10 +50,10 @@ export default function SignIn() {
                 // If successful response
                 if (request_result.ok) {
                     // Grab text from response
-                    const tst = await request_result.text()
+                    const tst = await request_result.json()
                     
                     // If the validation was successful
-                    if (tst == "Good") {
+                    if (tst.message == "Good") {
                         // DEBUG:
                         console.log("good");
 
@@ -64,8 +64,8 @@ export default function SignIn() {
                     // Log the error in console
                     // If we have time we should probably handle this more elegantly for better UX
                     if (request_result.status == 500) {
-                        const text = await request_result.text();
-                        console.log(text);
+                        const text = await request_result.json();
+                        console.log(text.message);
                     }
                 }
             return request_result;
@@ -110,21 +110,26 @@ export default function SignIn() {
                 // If successful response
                 if (request_result.ok) {
                     // Grab text from response
-                    const tst = await request_result.text()
+                    const tst = await request_result.json()
 
                     // If the validation was successful
-                    if (tst == "Good") {
+                    if (tst.message == "Good") {
                         // DEBUG:
                         console.log("good");
+                        const type = tst.type;
 
                         // Remove previous session data (if any)
                         deleteCookie("email");
                         deleteCookie("password");
+                        deleteCookie("type");
+                        
 
                         // Set session data to validated sign-in data
                         setCookie("email", btoa(data.email), 1800); // The btoa function encrypts the data into base64, this is to prevent "cookie injection"
                         setCookie("password", btoa(data.pass), 1800);
-
+                        setCookie("type", btoa(type), 1800);
+                        
+                        console.log(document.cookie);
                         // Redirect user to the opportunities dashboard
                         navigate('/home/opportunities')
                     }

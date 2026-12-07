@@ -21,7 +21,7 @@ function isEmptyArray(array) {
 async function getUserFromEmail(email) {
     try {
 
-        // Attempt Retrieving all Users
+       
         const [results] = await database.query( 
             "SELECT * FROM users WHERE email = ?"
         , [email]);
@@ -46,6 +46,20 @@ async function getEventFromID(ID) {
     }
 
     
+}
+
+async function getOrgFromUser(ID) {
+    try {       
+        const [org] = await database.query( 
+            "SELECT UserID, organizations.organizationID, organization_name, organization_description, address, contact_email FROM organizationmembers JOIN organizations ON UserID = ? and organizationmembers.OrganizationID=organizations.OrganizationID"
+        , [ID]);
+
+        
+        return org;
+
+    } catch (error) {
+        console.error(error);
+    }
 }
 
 async function isUserInOrg(ID) {
@@ -309,6 +323,21 @@ app.post("/api/v1/applications", async (req, res) => {
         connection.release();
     }
 });
+
+app.post("/api/v1/retriveEventApps", async (req, res) => {
+    const userOBJ = await getUserFromEmail(req.body.email);
+
+    const userID = userOBJ[0].UserID;
+
+    const orgOBJ = await getOrgFromUser(userID);
+
+    const [results] = await database.query(
+            "SELECT * FROM events JOIN applications ON organizatin"
+        , [orgOBJ.OrganizationID]);
+
+    
+    
+})
 
 // Retrieves all applications associated with a given user email 
 app.post("/api/v1/retrieveApps", async (req, res) => {

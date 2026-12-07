@@ -17,6 +17,7 @@ const routes = createRoutesFromElements(
     <Route element={<Home/>}>
       <Route path='/home/dashboard' element={<Dashboard />} />
       <Route path='/home/opportunities' element={<Opportunities />} />
+      <Route path='/home/opportunities/:profileID' element={<Opportunities />} />
     </Route>
     {/* <Route path='/dashboard' element={<Dashboard />} />
     <Route path='/opportunities' element={<Opportunities />} /> */}

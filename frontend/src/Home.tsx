@@ -42,11 +42,45 @@ const retrieveAllApplications = async () => {
 
     // Initialize the list of applications
     export let app_list = [];
+
+    const retrieveAllEventApplications = async () => {
+
+      // Stores current user email & the endpoint for the operation
+      const email = atob(getCookie("email"));
+      const apiURL = `${API_BASE}/retrieveApps`;
+
+      // Send the user's email to the endpoint & stores the list of all of their applications into request_result
+      const request_result = await fetch(apiURL, {
+          method: "POST",
+          body: JSON.stringify({"email":email}),
+          headers: {
+              // Tells back-end we're sending json data
+              "Content-Type": "application/json" 
+          }
+      });
+
+      // If successful response
+      if (request_result.ok) {
+
+          // Return the list of user's application
+          const app_list = (await request_result.json()) satisfies Application[]
+          return app_list;
+      } else {
+           // Log the error in console
+           // If we have time we should probably handle this more elegantly for better UX
+          if (request_result.status == 500) {
+              const text = await request_result.text();
+              console.log(text);
+          }
+      }
+      return request_result;
+    }
   
 export default function Home() {
 
-     const email = atob(readSignedInCookie('email'))
+        const email = atob(readSignedInCookie('email'))
         const password = atob(readSignedInCookie('password'))
+        const type = atob(readSignedInCookie("type"))
         const signedIn = readSignedInCookie('email') !== null && readSignedInCookie('password') !== null // I'm not sure if this properly checks for empty session data
     
         console.log(email);
@@ -56,7 +90,11 @@ export default function Home() {
       
         const signInCheck = async () => {
           if (signedIn) {
-            app_list = await retrieveAllApplications();
+            if (type == "org") {
+
+            } else {
+              app_list = await retrieveAllApplications();
+            }
           } else {
             // Return screen asking user to sign in
           }

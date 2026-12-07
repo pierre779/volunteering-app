@@ -8,6 +8,7 @@ import SignUp from './SignUp.tsx'
 import SignIn from './SignIn.tsx'
 import Dashboard from './Dashboard.tsx'
 import Opportunities from './Opportunities.tsx'
+import OrganizationDashboard from './OrganizationDashboard.tsx'
 import Home from './Home.tsx'
 
 const routes = createRoutesFromElements(
@@ -17,7 +18,7 @@ const routes = createRoutesFromElements(
     <Route element={<Home/>}>
       <Route path='/home/dashboard' element={<Dashboard />} />
       <Route path='/home/opportunities' element={<Opportunities />} />
-      <Route path='/home/opportunities/:profileID' element={<Opportunities />} />
+      <Route path='/home/org-dashboard' element= {<OrganizationDashboard />} />
     </Route>
     {/* <Route path='/dashboard' element={<Dashboard />} />
     <Route path='/opportunities' element={<Opportunities />} /> */}

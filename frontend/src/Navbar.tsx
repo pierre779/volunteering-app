@@ -8,10 +8,16 @@ return (<nav>
                     <p>Dashboard</p>
                 </div>
             </Link>
+            <Link to="/home/org-dashboard">
+                <div className="nav-button">
+                    <p>Organization Dashboard</p>
+                </div>
+            </Link>
             <Link to="/home/opportunities">
                 <div className="nav-button">
                     <p>Opportunities</p>
                 </div>
             </Link>
+            
         </nav>);
 }

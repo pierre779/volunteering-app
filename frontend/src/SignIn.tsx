@@ -1,7 +1,8 @@
 // Custom Components
 import TextFormField from './TextFormField'
 import { useForm, type SubmitHandler } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import './stylesheets/auth.css'
 
 
 // This constant should hold the URL where we're sending the sign-up data
@@ -13,7 +14,6 @@ type FormFields = {
 };
 
 
-// TODO: Allow to user to go from this page directly to the sign-in page (Likely through a link)
 // Sign-In Panel
 export default function SignIn() {
     // Initializing utility functions
@@ -151,41 +151,61 @@ export default function SignIn() {
         };
 
     return (
-    <>
-        <div className="main-cont">
-            <div className="form-cont">
-                {/* We use form here because it allows us a suite of functions that lets us collect the data easily */}
-                <form onSubmit={handleSubmit(testSubmit)}>
-                    <TextFormField 
+    <main className="auth-page">
+        <div className="auth-card">
+            <header className="auth-header">
+                <p className="auth-eyebrow">Volunteer</p>
+                <h1>Welcome back</h1>
+                <p className="auth-intro">
+                    Sign in to apply for opportunities and see the events you've signed up for.
+                </p>
+            </header>
+
+            {/* We use form here because it allows us a suite of functions that lets us collect the data easily */}
+            {/* noValidate turns off the browser's own popups so react-hook-form's messages show instead */}
+            <form className="auth-form" onSubmit={handleSubmit(testSubmit)} noValidate>
+                <div>
+                    <TextFormField
                         {...register("email", {
                             required: "Email is required.",
                             pattern: {
                                 value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                                 message: "Please enter a valid email."
-                             },
-                        })}                            
-                        label='Email' 
-                        placeholder='example@gmail.com' 
+                            },
+                        })}
+                        label='Email'
+                        placeholder='example@gmail.com'
+                        autoComplete='email'
+                        invalid={errors.email !== undefined}
                     />
                     {errors.email && <p className="error-message">{errors.email.message}</p>}
+                </div>
 
-                    {/* TODO: Add ability to toggle password visibility */}
-                    <TextFormField 
+                {/* TODO: Add ability to toggle password visibility */}
+                <div>
+                    <TextFormField
                         {...register("pass", {
                             required: "Password is required."
-                        })}                            
-                        label='Password' 
-                        sensitive={true} 
+                        })}
+                        label='Password'
+                        sensitive={true}
+                        autoComplete='current-password'
+                        invalid={errors.pass !== undefined}
                     />
                     {errors.pass && <p className="error-message">{errors.pass.message}</p>}
-                    <button type="submit">Log in</button>
-                </form>
-                
-            </div>
+                </div>
+
+                <button className="auth-button" type="submit">Log in</button>
+            </form>
+
+            <p className="auth-footer">
+                Don't have an account? <Link to="/">Create one</Link>
+            </p>
         </div>
-    </>
-    ) 
+    </main>
+    )
 }
+
 
 // Sets cookie data
 export function setCookie(name : string, value: any, maxAge: Number) {
@@ -215,12 +235,3 @@ export function getCookie(name: string) {
 export function isEmptyString(string: string) {
     return (string === "");
 }
-
-
-
-
-
-
-
-
-

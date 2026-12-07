@@ -1,0 +1,196 @@
+/*
+  Sign-up page. Uses the same colors, fonts and shapes as opportunities.css,
+  so the two pages look like one app. Every class starts with "auth-" so it
+  can't clash with other pages, and the form-field rules only apply inside
+  .auth-card, so the sign-in page is unaffected until we restyle it too.
+*/
+
+/* Remove the browser's default 8px body margin, but only while this page is showing */
+body:has(.auth-page) {
+  margin: 0;
+}
+
+.auth-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2937;
+  background: #f8fafc;
+}
+
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+  box-sizing: border-box;
+}
+
+/* The white panel holding the form, styled like an opportunity card */
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 32px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.auth-header {
+  margin-bottom: 24px;
+}
+
+.auth-eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f46e5;
+}
+
+.auth-page h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.auth-intro {
+  margin: 10px 0 0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+/* First name + last name side by side */
+.auth-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* --- Text fields (TextFormField.tsx) --- */
+
+.auth-card .form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.auth-card .form-field__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.auth-card .form-field__input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 15px;
+}
+
+.auth-card .form-field__input::placeholder {
+  color: #94a3b8;
+}
+
+.auth-card .form-field__input:hover {
+  border-color: #94a3b8;
+}
+
+/* Indigo ring when the field is active, matching the button focus color */
+.auth-card .form-field__input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+/* Red outline when react-hook-form reports an error for this field */
+.auth-card .form-field__input[aria-invalid='true'] {
+  border-color: #dc2626;
+}
+
+.auth-card .form-field__input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.auth-card .error-message {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #b91c1c;
+}
+
+/* --- Button and footer --- */
+
+.auth-button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 1px solid #4f46e5;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-button:hover {
+  background: #4338ca;
+}
+
+.auth-button:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+.auth-footer {
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  font-size: 14px;
+  color: #475569;
+}
+
+.auth-footer a {
+  font-weight: 600;
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .auth-page {
+    align-items: flex-start;
+    padding: 24px 16px;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+
+  .auth-page h1 {
+    font-size: 24px;
+  }
+
+  .auth-form__row {
+    grid-template-columns: 1fr;
+  }
+}

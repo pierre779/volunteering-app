@@ -27,6 +27,11 @@ return (<nav>
                     <p>Opportunities</p>
                 </div>
             </Link>
+            <Link to="/home/calendar">
+                <div className="nav-button">
+                    <p>Calendar</p>
+                </div>
+            </Link>
             <button onClick={signOut}>
                 Log Out
             </button>

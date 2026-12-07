@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import './stylesheets/organization-dashboard.css'
+import { getCookie } from './SignIn'
 
 const API_BASE = 'http://localhost:5001/api/v1'
 
@@ -75,30 +76,9 @@ const timeFormatter = new Intl.DateTimeFormat(undefined, {
   minute: '2-digit',
 })
 
-function getCookie(name: string): string | null {
-  const decodedCookie = decodeURIComponent(document.cookie)
-  const splitCookie = decodedCookie.split('; ')
-  let result: string | null = null
 
-  splitCookie.forEach((pair) => {
-    if (pair.indexOf(name) === 0) {
-      result = pair.substring(name.length + 1)
-    }
-  })
-
-  return result
-}
-
-function readSignedInCookie(name: string): string | null {
-  const raw = getCookie(name)
-  if (raw === null || raw === '') return null
-
-  try {
-    const value = atob(raw)
-    return value === '' ? null : value
-  } catch {
-    return null
-  }
+function readSignedInCookie(name: string){
+  return getCookie(name);
 }
 
 function formatWhen(start: string, end: string) {
@@ -124,9 +104,9 @@ function spotsLabel(event: OrgEvent) {
 }
 
 export default function OrganizationDashboard() {
-  const email = readSignedInCookie('email')
-  const password = readSignedInCookie('password')
-  const signedIn = email !== null && password !== null
+   const email = atob(readSignedInCookie('email'))
+  const password = atob(readSignedInCookie('password'))
+  const signedIn = readSignedInCookie('email') !== null && readSignedInCookie('password') !== null
 
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)

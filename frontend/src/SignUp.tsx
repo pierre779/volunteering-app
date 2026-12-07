@@ -107,10 +107,19 @@ const testSubmit: SubmitHandler<FormFields> = (data) => {
             const tst = await request_result.text()
             if (tst == "Good") {
                 console.log("good");
+                // DEBUG:
+                console.log("good");
+
+                // Remove previous session data (if any)
                 deleteCookie("email");
                 deleteCookie("password");
-                setCookie("email", btoa(data.email), 1800);
+                deleteCookie("type");
+                
+
+                // Set session data to validated sign-in data
+                setCookie("email", btoa(data.email), 1800); // The btoa function encrypts the data into base64, this is to prevent "cookie injection"
                 setCookie("password", btoa(data.pass), 1800);
+                setCookie("type", btoa("volun"), 1800);
                 navigate('/home/opportunities')
             }
         } else {
@@ -205,7 +214,7 @@ function setCookie(name : string, value: any, maxAge: Number) {
 }
 
 function deleteCookie(name : string) {
-    setCookie(name, "", -1);
+    setCookie(name, "", 0);
 }
 
 function getCookie(name: string) {

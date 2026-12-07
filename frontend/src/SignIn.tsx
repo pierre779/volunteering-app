@@ -194,7 +194,7 @@ export function setCookie(name : string, value: any, maxAge: Number) {
 
 // Deletes cookie data
 export function deleteCookie(name : string) {
-    setCookie(name, "", -1);
+    setCookie(name, "", 0);
 }
 
 // Fetches cookie data

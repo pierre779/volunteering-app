@@ -3,10 +3,11 @@
 # Instructions
 
 ## Pre-Setup
-**(IMPORTANT, THIS WILL NOT WORK WITHOUT NODE.JS)**.
+
 1. Install Node.js on your computer 
     - You can look up a tutorial for this.
-
+    - 
+**(IMPORTANT, NONE OF THIS WORKS WITHOUT DOCKER)**.
 2. Install Docker Desktop on your computer
 
 ## Setup
